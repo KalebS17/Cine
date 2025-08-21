@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Selección de Asientos</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #111827;
+        }
+
+        .toggle-checkbox:checked {
+            background-color: #4f46e5;
+            border-color: #4f46e5;
+        }
+
+        .toggle-checkbox:checked+.toggle-label {
+            background-color: #4f46e5;
+        }
+
+        .seat {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background-color: #4b5563;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: white;
+            font-weight: 500;
+        }
+
+        .seat.occupied {
+            background-color: #ef4444;
+            cursor: not-allowed;
+        }
+
+        .seat.selected {
+            background-color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+    <header class="relative h-96">
+        <img alt="Póster de la película" class="w-full h-full object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLOWSTA1m-HgZlYWaivxy6PU4HwcIJ3uyU7v5bPN2aqss_6syyiBWPmnhBqx5GzfZi5srApILoBD90EO5219F1GyqVKOtdqfEojuWMrYZnj0ql_woC9z-gprgRSHj0JClWAHp3dWkjM4SGQPHXZDm8G8ysklWKl8paGzblfVA1YATMyvVqIJqlQf-ZYHLKfoF4cN4D_lBBg9KYsxrkochEuVhW7ELqEk_CczbXUczW26vTMolwNIWsc4qpLR48OJ6rHZKuoav8tII" />
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent"></div>
+    </header>
+    <main class="container mx-auto px-4 py-8 -mt-48 relative z-10">
+        <div class="bg-gray-800 bg-opacity-80 backdrop-filter backdrop-blur-lg p-6 rounded-xl shadow-lg">
+            <h1 id="movie-title" class="text-4xl font-bold mb-2"></h1>
+            <p id="movie-info" class="text-gray-300 mb-6"></p>
+            <p id="movie-plot" class="text-gray-400 mb-6 italic"></p>
+            <div class="flex flex-wrap gap-6 mb-8">
+                <div id="date-selector" class="flex gap-2 p-1 bg-gray-700 rounded-full">
+                    <button class="px-4 py-2 text-sm font-medium rounded-full bg-indigo-600">Hoy, 15 Jul</button>
+                    <button class="px-4 py-2 text-sm font-medium rounded-full hover:bg-gray-600">Mañana, 16 Jul</button>
+                    <button class="px-4 py-2 text-sm font-medium rounded-full hover:bg-gray-600">Mié, 17 Jul</button>
+                </div>
+
+                <div id="time-selector" class="flex gap-2 p-1 bg-gray-700 rounded-full">
+                    <button class="px-4 py-2 text-sm font-medium rounded-full hover:bg-gray-600">18:00</button>
+                    <button class="px-4 py-2 text-sm font-medium rounded-full bg-indigo-600">20:45</button>
+                    <button class="px-4 py-2 text-sm font-medium rounded-full hover:bg-gray-600">22:15</button>
+                </div>
+
+            </div>
+            <div class="w-full bg-gray-900 py-4 text-center text-xl font-bold tracking-widest rounded-t-lg">
+                PANTALLA
+            </div>
+            <div class="py-8 px-2 md:px-8 bg-gray-800 rounded-b-lg">
+                <div class="flex flex-col items-center gap-4">
+                    <div class="flex flex-col gap-2 w-full max-w-4xl mx-auto" id="seat-map">
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex justify-between items-center flex-wrap gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 rounded-md bg-gray-600"></div>
+                        <span>Disponible</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 rounded-md bg-red-500"></div>
+                        <span>Ocupado</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-5 h-5 rounded-md bg-blue-500"></div>
+                        <span>Seleccionado</span>
+                    </div>
+                </div>
+                <button
+                    class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 flex items-center justify-center gap-2">
+                    <span>Confirmar Selección</span>
+                    <span class="material-icons">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </main>
+    <script src="movie.js"></script>
+</body>
+
+</html>

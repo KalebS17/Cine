@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>CineLatina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+        }
+
+        .header-bg {
+            background-color: #1f1f1f;
+        }
+
+        .main-bg {
+            background-color: #121212;
+        }
+
+        .card-bg {
+            background-color: #1e1e1e;
+        }
+
+        .footer-bg {
+            background-color: #1f1f1f;
+        }
+
+        .btn-green {
+            background-color: #1e7707;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background-color: #1e7707;
+        }
+
+        .dropdown-bg {
+            background-color: #333333;
+        }
+
+        .movie-poster-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header-bg shadow-md">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-3xl font-bold text-green-600">UlatMovies</div>
+                <nav class="hidden md:flex space-x-6 items-center text-sm">
+                    <a class="text-gray-300 hover:text-white" href="#">PELÍCULAS</a>
+                    <a class="text-white font-semibold border-b-2 border-green-600 pb-1" href="#">CARTELERA</a>
+                    <a class="text-gray-300 hover:text-white" href="#">PROMOCIONES</a>
+                    <a class="text-gray-300 hover:text-white" href="#">SEDES</a>
+                    <a class="text-gray-300 hover:text-white" href="#">SODA</a>
+                    <a class="text-gray-300 hover:text-white" href="#">ULatPREMIUM</a>
+                </nav>
+                <div class="flex items-center">
+                    <div class="relative inline-block text-left">
+                        <button id="dropdown-button"
+                            class="flex items-center border border-gray-600 rounded-md px-3 py-2 text-sm text-gray-300 hover:bg-gray-700"
+                            onclick="toggleDropdown()">
+                            <span>COSTA RICA - ULATINA GRECIA</span>
+                            <span class="material-icons text-lg ml-1">expand_more</span>
+                        </button>
+
+                        <div id="dropdown-menu"
+                            class="hidden absolute z-10 mt-1 w-56 origin-top-right rounded-md bg-gray-800 shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+                            role="menu" aria-orientation="vertical" aria-labelledby="menu-button">
+                            <div class="py-1" role="none">
+                                <a href="#" class="text-gray-300 block px-4 py-2 text-sm hover:bg-gray-700"
+                                    role="menuitem">COSTA RICA - ULATINA HEREDIA</a>
+                                <a href="#" class="text-gray-300 block px-4 py-2 text-sm hover:bg-gray-700"
+                                    role="menuitem">COSTA RICA - ULATINA SAN JOSÉ</a>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="md:hidden ml-4 text-white">
+                        <span class="material-icons">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="main-bg">
+        <section class="relative h-[500px] bg-black">
+            <div class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBkOJSJZeqa9ETrXC4Q7gSuGZYNNkH7qP_tAQBprKw0rDFgwGLt3F7FB-VsEfFJXGQGgZBbZKd5Z6ZR_VvJNWqBtKV2XIEtfjEc8mxeSCVcFA1aLMw3Uy9RUpPJ1YdiI7FmeH3yMcMNK6B6u0BnBL3Q1jvddLmXzGRG-at0WdAy5-ANtvd6JjIbEqnxfbJuuDTuZCqiHTAIjZrXZ55bu9n7iw3gg-Uep725WyV2HVXZ6dTakaVNavDyhbVIGWAnh2q_qxXUNLdnCdE');">
+            </div>
+            <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            <div class="container mx-auto px-4 h-full flex items-center relative">
+                <div class="w-full md:w-1/2 text-white">
+                    <h1 class="text-7xl md:text-8xl font-extrabold leading-tight -translate-y-4">YA EN</h1>
+                    <h1 class="text-7xl md:text-8xl font-extrabold leading-tight -translate-y-4">CARTELERA</h1>
+                    <button class="mt-6 btn-green px-8 py-3 rounded-md font-semibold text-lg">
+                        MÁS INFORMACIÓN
+                    </button>
+                </div>
+            </div>
+            <button
+                class="absolute right-0 top-1/2 transform -translate-y-1/2 text-white bg-black bg-opacity-50 p-2 rounded-full mr-4">
+                <span class="material-icons text-4xl">chevron_right</span>
+            </button>
+        </section>
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold mb-6 text-white border-l-4 border-green-600 pl-4">CARTELERA SEMANAL</h2>
+                <!-- Spinner de carga -->
+                <div id="loading" class="text-center text-gray-400">Cargando películas...</div>
+                <!-- Aquí se insertan las películas dinámicamente -->
+                <div id="movies-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6"></div>
+            </div>
+        </section>
+
+        <section class="py-12 bg-gray-900">
+            <div class="container mx-auto px-4">
+                <h2 class="text-2xl font-bold mb-6 text-white border-l-4 border-green-600 pl-4">PREVENTA / PRÓXIMOS
+                    ESTRENOS</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+                    <div class="rounded-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <img alt="Bangseojun EP. Tour" class="w-full h-auto rounded-lg"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkOJSJZeqa9ETrXC4Q7gSuGZYNNkH7qP_tAQBprKw0rDFgwGLt3F7FB-VsEfFJXGQGgZBbZKd5Z6ZR_VvJNWqBtKV2XIEtfjEc8mxeSCVcFA1aLMw3Uy9RUpPJ1YdiI7FmeH3yMcMNK6B6u0BnBL3Q1jvddLmXzGRG-at0WdAy5-ANtvd6JjIbEqnxfbJuuDTuZCqiHTAIjZrXZ55bu9n7iw3gg-Uep725WyV2HVXZ6dTakaVNavDyhbVIGWAnh2q_qxXUNLdnCdE" />
+                    </div>
+                    <div class="rounded-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <img alt="El Hombre del Norte" class="w-full h-auto rounded-lg"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmZYQrLLjGrHjpsEXQs5Xt5QuKyESR5Ei-Y2l3jCR3rU45JPYUMR11PxCYcmnr4lX8UpmeGZoXT5EtbsePqyw33Ukt9YEx2fs9m45nkDN_Tcf9lI6cGKyk2BwdF6dubD6rFJQfSM_WdOQUiSdpC-VWkVpYt_5TViEXQ_WWzYoKVUvHCSc9QVaSFdXdWZHiVZEtktZpfT3g6nPMGH6QheBafRqWgbq_pgy3wB6Hxb6cbHk6bA77WNZIM6TKwPF8rkTyw7V4Km4mdxA" />
+                    </div>
+                    <div class="rounded-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <img alt="Doctor Strange" class="w-full h-auto rounded-lg"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ6E36naoQFVKV114LxLA-vZrkEio9cF3dLTO4Rx7Zpko714rRjqTgAPRARIHoHdUsDgkLDcn9VjMooASnaACox7AxTbk06KJo_rHRcelZMXu2G3qlSf6ZAaxOAndnSTO3yLP6CgBltzHjot7YcIx3S1dgWW70HlhOSGo-Wa_3YV8TxxGOHzN1ONwYE34NXbA8IT5VaXaI1VKw0iLcWqkYUxQP9N-N_Q0ZajJv8aklh1zxVIToQ6lh0G2-uIMCJDRfModWFfL2uUE" />
+                    </div>
+                    <div class="rounded-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <img alt="Top Gun" class="w-full h-auto rounded-lg"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAh0w-QgSPoJgCHUxsrBE8hZILGuTvtt9PY_ECLegwl_Lf4gYrDp4I4l_-Uq8eQh7VBNE6u3b8QXIs4iAS1RncW6zy6KQagtZmuA7BQrRiqiiRvb0PG_KaRixHMr7E6rID16_npEkIZavxlh0Lm3lI7Sw75svlKCdJ8ZJmHe23y1HXQFmFlRgM247OZ8gbabhJ_oIhDVsg4eMpG_Yeu5h0UO9-TQh6peURP81V0OyC2acHJlTjaTUjlPMjkQBiyn_bVSvWFPJ6hxQ" />
+                    </div>
+                    <div class="rounded-lg overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                        <img alt="Downton Abbey" class="w-full h-auto rounded-lg"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-F0SKI_H55mdcL4AlojXzHxZgwvqB0Nj9UCWpaV0VoRXGN3wXO5f4qxrteZceotaznl09bRL7pTXKM-PXB1USpxjfM6QczuEk2UdsUMFFzwa3WF4jmO9HFe4UhgwRH63eqZbXGQwVE-0QvcaC4yY6jm5gf-k04SCgY29YIDa7-A3UNumeDdEg7AC0kYI6jdj4Y7UCMUGfKIbamlkhi5v8wBq6asUFHZc3-DpuOb_l6L_iXPAXOvxZuNcGH05DRofwS9xIHoDsqGc" />
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleDropdown() {
+            const menu = document.getElementById('dropdown-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Cerrar el dropdown al hacer clic fuera de él
+        document.addEventListener('click', function (event) {
+            const button = document.getElementById('dropdown-button');
+            const menu = document.getElementById('dropdown-menu');
+
+            if (!button.contains(event.target) && !menu.contains(event.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+
+</html>
